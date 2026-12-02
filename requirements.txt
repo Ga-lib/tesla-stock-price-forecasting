@@ -1,0 +1,10 @@
+# Dependencies for tesla-stock-price-forecasting.ipynb
+# Install with: pip install -r requirements.txt
+tensorflow
+statsmodels
+numpy
+pandas
+scikit-learn
+matplotlib
+joblib
+jupyter
