@@ -1,26 +1,39 @@
-# Stock Price Forecaster for Daily Stock Price Forecasting - Tesla
-A comparative study of time-series forecasting techniques applied to Tesla (TSLA) stock data. This project implements and evaluates the performance of traditional ARIMA models against deep learning LSTM (Long Short-Term Memory) networks to predict future price trends.
+# Tesla Stock Price Forecasting: ARIMA vs LSTM
 
-## 📊 Results (from the notebook)
+Compares a classical ARIMA model with an LSTM neural network for forecasting Tesla's (TSLA) daily closing price.
 
-Rolling-window, one-step-ahead forecasts of the daily closing price:
+## Results
+
+Rolling one-step-ahead forecasts over 2,410 trading days. Each forecast uses only the previous 365 days.
 
 | Model | RMSE (USD) | MAPE |
 |---|---|---|
-| **ARIMA** | **7.14** | **2.16%** |
-| LSTM | 10.28 | 3.65% |
+| **ARIMA(1, 0, 0)** on differenced prices | **7.14** | **2.16%** |
+| LSTM (50 units, 100 epochs) | 10.28 | 3.65% |
 
-**Finding:** on this data the classical ARIMA model beat the LSTM. For one-step-ahead forecasts of a near-random-walk price series, a well-tuned statistical baseline is hard to beat, and the LSTM adds complexity without improving accuracy.
+**The simpler model won.** Daily prices behave close to a random walk, so tomorrow's best guess is close to today's price. ARIMA captures that directly, while the LSTM adds complexity without adding accuracy.
 
+## What the notebook does
 
-## ▶️ Run it yourself
+1. Loads the daily TSLA price history and plots the closing price with a 30-day rolling mean and standard deviation.
+2. Tests stationarity and differences the series.
+3. **ARIMA:** refits on a 365-day rolling window and forecasts one day ahead each time.
+4. **LSTM:** trains a Keras LSTM on scaled prices and forecasts with the same rolling window.
+5. Compares both with RMSE and MAPE and plots the forecasts against real prices.
+
+## Run it yourself
 
 ```bash
 git clone https://github.com/Ga-lib/tesla-stock-price-forecasting.git
 cd tesla-stock-price-forecasting
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scriptsctivate
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 jupyter notebook tesla-stock-price-forecasting.ipynb
 ```
 
-The notebook was written in Google Colab: cells that mount Google Drive (`from google.colab import drive`) can be skipped locally, and the dataset path in the loading cell should point to your local copy.
+The notebook was written in Google Colab. Skip the cells that mount Google Drive (`from google.colab import drive`) and point the loading cell at your own copy of the data.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
